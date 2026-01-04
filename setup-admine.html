@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إعداد المشرف الأول - Light.gm</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .setup-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 500px;
+            overflow: hidden;
+        }
+        
+        .setup-header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .setup-header i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #3498db;
+        }
+        
+        .setup-header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .setup-header p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+        
+        .setup-body {
+            padding: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+        
+        .info-box {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-right: 4px solid #3498db;
+        }
+        
+        .info-box h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-box ul {
+            list-style: none;
+            padding-right: 20px;
+        }
+        
+        .info-box li {
+            margin-bottom: 8px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .info-box li i {
+            color: #27ae60;
+            margin-left: 5px;
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #27ae60, #219653);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.4);
+        }
+        
+        .status-message {
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: none;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .status-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        
+        .status-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        
+        .warning-box {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .warning-box i {
+            color: #f39c12;
+            margin-left: 5px;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="setup-container">
+        <div class="setup-header">
+            <i class="fas fa-user-shield"></i>
+            <h1>إعداد المشرف الأول</h1>
+            <p>قم بإضافة أول مشرف لنظام Light.gm</p>
+        </div>
+        
+        <div class="setup-body">
+            <div class="warning-box">
+                <i class="fas fa-exclamation-triangle"></i>
+                <strong>هام:</strong> هذه الصفحة مخصصة للإعداد الأولي فقط. يرجى حذفها بعد إضافة المشرف الأول.
+            </div>
+            
+            <div class="info-box">
+                <h4><i class="fas fa-info-circle"></i> معلومات مهمة</h4>
+                <ul>
+                    <li><i class="fas fa-check"></i> يجب أن يكون المستخدم مسجلاً في النظام</li>
+                    <li><i class="fas fa-check"></i> يحتاج المشرف إلى صلاحيات كاملة</li>
+                    <li><i class="fas fa-check"></i> سيتمكن المشرف من الوصول للوحة التحكم</li>
+                    <li><i class="fas fa-check"></i> يمكنك إضافة مشرفين آخرين لاحقاً</li>
+                </ul>
+            </div>
+            
+            <div class="form-group">
+                <label for="userId">
+                    <i class="fas fa-user"></i> معرف المستخدم (User ID)
+                </label>
+                <input type="text" id="userId" placeholder="أدخل معرف المستخدم من Firebase Authentication">
+            </div>
+            
+            <div class="form-group">
+                <label for="adminName">
+                    <i class="fas fa-id-card"></i> اسم المشرف
+                </label>
+                <input type="text" id="adminName" placeholder="اسم المشرف كما سيظهر في النظام">
+            </div>
+            
+            <div class="form-group">
+                <label for="adminRole">
+                    <i class="fas fa-user-tag"></i> الدور
+                </label>
+                <select id="adminRole" style="width: 100%; padding: 12px 15px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 1rem;">
+                    <option value="superadmin">مدير عام (صلاحيات كاملة)</option>
+                    <option value="admin">مشرف (صلاحيات متوسطة)</option>
+                    <option value="support">دعم فني (صلاحيات محدودة)</option>
+                </select>
+            </div>
+            
+            <button class="btn btn-primary" id="addAdminBtn">
+                <i class="fas fa-user-plus"></i> إضافة مشرف
+            </button>
+            
+            <div id="statusMessage" class="status-message"></div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { addAdmin } from './firebase-config.js';
+        
+        document.getElementById('addAdminBtn').addEventListener('click', async () => {
+            const userId = document.getElementById('userId').value.trim();
+            const adminName = document.getElementById('adminName').value.trim();
+            const adminRole = document.getElementById('adminRole').value;
+            
+            const statusMessage = document.getElementById('statusMessage');
+            
+            if (!userId || !adminName) {
+                statusMessage.className = 'status-error status-message';
+                statusMessage.textContent = 'يرجى ملء جميع الحقول المطلوبة';
+                return;
+            }
+            
+            if (userId.length < 8) {
+                statusMessage.className = 'status-error status-message';
+                statusMessage.textContent = 'معرف المستخدم غير صالح';
+                return;
+            }
+            
+            try {
+                // إضافة المشرف
+                const adminData = {
+                    name: adminName,
+                    role: adminRole,
+                    permissions: getPermissionsByRole(adminRole),
+                    createdAt: new Date().toISOString(),
+                    status: 'active'
+                };
+                
+                const success = await addAdmin(userId, adminData);
+                
+                if (success) {
+                    statusMessage.className = 'status-success status-message';
+                    statusMessage.innerHTML = `
+                        <i class="fas fa-check-circle"></i>
+                        تمت إضافة المشرف بنجاح!
+                        <br><br>
+                        <small>يمكنك الآن حذف هذه الصفحة وتوجيه المشرف إلى <a href="Lightadmin.html">لوحة التحكم</a></small>
+                    `;
+                    
+                    // إخفاء زر الإضافة
+                    document.getElementById('addAdminBtn').style.display = 'none';
+                    
+                    // تسجيل العملية
+                    console.log('✅ تمت إضافة المشرف الأول:', {
+                        userId,
+                        adminName,
+                        adminRole
+                    });
+                    
+                } else {
+                    statusMessage.className = 'status-error status-message';
+                    statusMessage.textContent = 'فشل إضافة المشرف. تأكد من معرف المستخدم.';
+                }
+                
+            } catch (error) {
+                console.error('❌ خطأ في إضافة المشرف:', error);
+                statusMessage.className = 'status-error status-message';
+                statusMessage.textContent = 'حدث خطأ: ' + error.message;
+            }
+        });
+        
+        function getPermissionsByRole(role) {
+            const permissions = {
+                superadmin: ['users:read', 'users:write', 'orders:read', 'orders:write', 
+                           'products:read', 'products:write', 'settings:read', 'settings:write',
+                           'reports:read', 'messages:write', 'admins:manage'],
+                admin: ['users:read', 'orders:read', 'orders:write', 'products:read', 
+                       'products:write', 'reports:read'],
+                support: ['users:read', 'orders:read', 'orders:write']
+            };
+            
+            return permissions[role] || permissions.support;
+        }
+        
+        // عرض تعليمات الحصول على User ID
+        document.getElementById('userId').addEventListener('focus', function() {
+            const infoBox = document.querySelector('.info-box');
+            infoBox.innerHTML += `
+                <div style="margin-top: 10px; font-size: 0.8rem; color: #666;">
+                    <i class="fas fa-lightbulb"></i> 
+                    للحصول على User ID: انتقل إلى Firebase Console → Authentication → Users
+                </div>
+            `;
+        });
+    </script>
+</body>
+</html>

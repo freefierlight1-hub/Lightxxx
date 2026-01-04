@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - Light.gm</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="Lightadmin.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- شاشة التحميل -->
+    <div class="admin-loading" id="adminLoading">
+        <div class="admin-loader">
+            <i class="fas fa-shield-alt"></i>
+            <h2>لوحة التحكم</h2>
+            <p>جاري التحميل...</p>
+        </div>
+    </div>
+
+    <!-- الهيدر -->
+    <header class="admin-header">
+        <div class="admin-navbar">
+            <div class="admin-logo">
+                <i class="fas fa-crown"></i>
+                <h1>لوحة التحكم</h1>
+                <span class="admin-version">الإصدار الاحترافي</span>
+            </div>
+            
+            <div class="admin-user-menu">
+                <div class="admin-user-info">
+                    <i class="fas fa-user-shield"></i>
+                    <span id="adminName">المشرف</span>
+                </div>
+                <button class="admin-logout-btn" id="adminLogout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+                <button class="admin-toggle-menu" id="toggleMenu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- القائمة الجانبية -->
+    <aside class="admin-sidebar" id="adminSidebar">
+        <div class="admin-sidebar-header">
+            <div class="admin-stats-summary">
+                <div class="stat-card mini">
+                    <i class="fas fa-users"></i>
+                    <div>
+                        <span class="stat-value" id="totalUsersCount">0</span>
+                        <span class="stat-label">المستخدمين</span>
+                    </div>
+                </div>
+                <div class="stat-card mini">
+                    <i class="fas fa-dollar-sign"></i>
+                    <div>
+                        <span class="stat-value" id="totalRevenue">$0</span>
+                        <span class="stat-label">الإيرادات</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav class="admin-nav">
+            <a href="#" class="admin-nav-item active" data-page="dashboard">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>اللوحة الرئيسية</span>
+            </a>
+            
+            <a href="#" class="admin-nav-item" data-page="users">
+                <i class="fas fa-users"></i>
+                <span>إدارة المستخدمين</span>
+                <span class="badge" id="usersBadge">0</span>
+            </a>
+            
+            <a href="#" class="admin-nav-item" data-page="products">
+                <i class="fas fa-gamepad"></i>
+                <span>إدارة المنتجات</span>
+            </a>
+            
+            <a href="#" class="admin-nav-item" data-page="orders">
+                <i class="fas fa-shopping-bag"></i>
+                <span>الطلبات</span>
+                <span class="badge" id="ordersBadge">0</span>
+            </a>
+            
+            <a href="#" class="admin-nav-item" data-page="payments">
+                <i class="fas fa-wallet"></i>
+                <span>الشحنات</span>
+                <span class="badge" id="paymentsBadge">0</span>
+            </a>
+            
+            <a href="#" class="admin-nav-item" data-page="messages">
+                <i class="fas fa-comments"></i>
+                <span>الرسائل المنبثقة</span>
+                <span class="badge new" id="messagesBadge">0</span>
+            </a>
+            
+            <a href="#" class="admin-nav-item" data-page="reports">
+                <i class="fas fa-chart-bar"></i>
+                <span>التقارير والإحصائيات</span>
+            </a>
+            
+            <a href="#" class="admin-nav-item" data-page="support">
+                <i class="fas fa-headset"></i>
+                <span>دعم المستخدمين</span>
+                <span class="badge" id="supportBadge">0</span>
+            </a>
+            
+            <a href="#" class="admin-nav-item" data-page="settings">
+                <i class="fas fa-cogs"></i>
+                <span>الإعدادات المتقدمة</span>
+            </a>
+        </nav>
+        
+        <div class="admin-sidebar-footer">
+            <div class="system-status">
+                <div class="status-indicator active"></div>
+                <span>النظام يعمل</span>
+            </div>
+            <div class="last-update">
+                <i class="fas fa-sync-alt"></i>
+                <span id="lastUpdate">جاري التحديث...</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="admin-main" id="adminMain">
+        <!-- صفحة اللوحة الرئيسية -->
+        <section class="admin-page active" id="dashboardPage">
+            <div class="page-header">
+                <h2><i class="fas fa-tachometer-alt"></i> اللوحة الرئيسية</h2>
+                <div class="page-actions">
+                    <button class="btn-refresh" id="refreshDashboard">
+                        <i class="fas fa-sync-alt"></i> تحديث
+                    </button>
+                    <button class="btn-export" id="exportDashboard">
+                        <i class="fas fa-download"></i> تصدير تقرير
+                    </button>
+                </div>
+            </div>
+
+            <!-- الإحصائيات السريعة -->
+            <div class="quick-stats">
+                <div class="stat-card">
+                    <div class="stat-icon total-users">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>إجمالي المستخدمين</h3>
+                        <span class="stat-value" id="statTotalUsers">0</span>
+                        <span class="stat-change positive" id="usersChange">
+                            <i class="fas fa-arrow-up"></i> 0%
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon revenue">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>إجمالي الإيرادات</h3>
+                        <span class="stat-value" id="statTotalRevenue">$0</span>
+                        <span class="stat-change positive" id="revenueChange">
+                            <i class="fas fa-arrow-up"></i> 0%
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon orders">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>الطلبات اليوم</h3>
+                        <span class="stat-value" id="statTodayOrders">0</span>
+                        <span class="stat-change" id="ordersChange">
+                            <i class="fas fa-minus"></i> 0%
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon active-users">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>نشط الآن</h3>
+                        <span class="stat-value" id="statActiveUsers">0</span>
+                        <span class="stat-label">مستخدم</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الرسوم البيانية والإحصائيات -->
+            <div class="dashboard-charts">
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-chart-line"></i> الإيرادات الشهرية</h3>
+                        <select id="revenueChartRange">
+                            <option value="7">7 أيام</option>
+                            <option value="30" selected>30 يوم</option>
+                            <option value="90">3 أشهر</option>
+                        </select>
+                    </div>
+                    <canvas id="revenueChart"></canvas>
+                </div>
+                
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-chart-pie"></i> توزيع الطلبات</h3>
+                    </div>
+                    <canvas id="ordersChart"></canvas>
+                </div>
+            </div>
+
+            <!-- الطلبات الحديثة -->
+            <div class="recent-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-history"></i> أحدث الطلبات</h3>
+                    <a href="#" class="view-all" data-page="orders">عرض الكل</a>
+                </div>
+                <div class="recent-orders-table" id="recentOrdersTable">
+                    <!-- سيتم ملؤها بالبيانات -->
+                </div>
+            </div>
+
+            <!-- نشاط المستخدمين -->
+            <div class="recent-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-user-clock"></i> نشاط المستخدمين</h3>
+                </div>
+                <div class="user-activity-list" id="userActivityList">
+                    <!-- سيتم ملؤها بالبيانات -->
+                </div>
+            </div>
+        </section>
+
+        <!-- صفحة إدارة المستخدمين -->
+        <section class="admin-page" id="usersPage">
+            <div class="page-header">
+                <h2><i class="fas fa-users"></i> إدارة المستخدمين</h2>
+                <div class="page-actions">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchUsers" placeholder="بحث بالاسم، الإيميل، أو ID...">
+                    </div>
+                    <button class="btn-primary" id="addUserBtn">
+                        <i class="fas fa-user-plus"></i> إضافة مستخدم
+                    </button>
+                    <button class="btn-export" id="exportUsers">
+                        <i class="fas fa-download"></i> تصدير
+                    </button>
+                </div>
+            </div>
+
+            <!-- فلترة المستخدمين -->
+            <div class="filters-row">
+                <div class="filter-group">
+                    <label><i class="fas fa-filter"></i> التصفية:</label>
+                    <select id="filterUserType">
+                        <option value="all">جميع المستخدمين</option>
+                        <option value="active">نشطون</option>
+                        <option value="inactive">غير نشطين</option>
+                        <option value="vip">VIP</option>
+                        <option value="new">جدد</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label><i class="fas fa-sort-amount-down"></i> الترتيب:</label>
+                    <select id="sortUsers">
+                        <option value="newest">الأحدث</option>
+                        <option value="oldest">الأقدم</option>
+                        <option value="balance">الأعلى رصيداً</option>
+                        <option value="orders">الأكثر طلبات</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label><i class="fas fa-calendar"></i> التاريخ:</label>
+                    <input type="date" id="userDateFrom">
+                    <span>إلى</span>
+                    <input type="date" id="userDateTo">
+                </div>
+                
+                <button class="btn-apply-filters" id="applyUserFilters">
+                    <i class="fas fa-check"></i> تطبيق
+                </button>
+            </div>
+
+            <!-- جدول المستخدمين -->
+            <div class="table-container">
+                <div class="table-header">
+                    <div class="table-info">
+                        <span id="usersTableInfo">جارٍ التحميل...</span>
+                    </div>
+                    <div class="table-actions">
+                        <button class="btn-action" title="تحديث" id="refreshUsers">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                        <button class="btn-action" title="طباعة" id="printUsers">
+                            <i class="fas fa-print"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="users-table-wrapper">
+                    <table class="admin-table" id="usersTable">
+                        <thead>
+                            <tr>
+                                <th width="50">#</th>
+                                <th>المستخدم</th>
+                                <th>معلومات الحساب</th>
+                                <th>المالية</th>
+                                <th>النشاط</th>
+                                <th>الحالة</th>
+                                <th width="150">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <!-- سيتم ملؤها بالبيانات -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="table-footer">
+                    <div class="pagination" id="usersPagination">
+                        <!-- سيتم ملؤها بالبيانات -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- صفحات أخرى (سيتم إضافتها بالمثل) -->
+        <section class="admin-page" id="productsPage">
+            <!-- محتوى صفحة المنتجات -->
+        </section>
+        
+        <section class="admin-page" id="ordersPage">
+            <!-- محتوى صفحة الطلبات -->
+        </section>
+        
+        <section class="admin-page" id="paymentsPage">
+            <!-- محتوى صفحة الشحنات -->
+        </section>
+        
+        <section class="admin-page" id="messagesPage">
+            <!-- محتوى صفحة الرسائل -->
+        </section>
+        
+        <section class="admin-page" id="reportsPage">
+            <!-- محتوى صفحة التقارير -->
+        </section>
+        
+        <section class="admin-page" id="supportPage">
+            <!-- محتوى صفحة الدعم -->
+        </section>
+        
+        <section class="admin-page" id="settingsPage">
+            <!-- محتوى صفحة الإعدادات -->
+        </section>
+    </main>
+
+    <!-- النافذة المنبثقة لإضافة مستخدم -->
+    <div class="admin-modal" id="addUserModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-plus"></i> إضافة مستخدم جديد</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- محتوى النافذة -->
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة الرسائل المنبثقة -->
+    <div class="admin-modal" id="sendMessageModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-bullhorn"></i> إرسال رسالة منبثقة</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- محتوى النافذة -->
+            </div>
+        </div>
+    </div>
+
+    <!-- إشعارات النظام -->
+    <div class="admin-notifications" id="adminNotifications">
+        <!-- سيتم إضافة الإشعارات هنا -->
+    </div>
+
+    <!-- الأقسام المخفية للإحصائيات -->
+    <template id="recentOrderTemplate">
+        <div class="recent-order-item">
+            <div class="order-id">#ORDER_ID</div>
+            <div class="order-user">USER_NAME</div>
+            <div class="order-product">PRODUCT_NAME</div>
+            <div class="order-price">$PRICE</div>
+            <div class="order-status STATUS_CLASS">STATUS_TEXT</div>
+            <div class="order-time">TIME_AGO</div>
+        </div>
+    </template>
+
+    <template id="userActivityTemplate">
+        <div class="user-activity-item">
+            <div class="user-avatar">
+                <i class="fas fa-user-circle"></i>
+            </div>
+            <div class="user-info">
+                <div class="user-name">USER_NAME</div>
+                <div class="activity-text">ACTIVITY_TEXT</div>
+            </div>
+            <div class="activity-time">TIME_AGO</div>
+        </div>
+    </template>
+
+    <template id="userRowTemplate">
+        <tr>
+            <td>INDEX</td>
+            <td>
+                <div class="user-cell">
+                    <div class="user-avatar-small">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="user-details">
+                        <div class="user-name">USER_NAME</div>
+                        <div class="user-email">USER_EMAIL</div>
+                        <div class="user-id">ID: USER_ID</div>
+                    </div>
+                </div>
+            </td>
+            <td>
+                <div class="account-info">
+                    <div class="info-item">
+                        <i class="fas fa-calendar"></i>
+                        <span>التسجيل: JOIN_DATE</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span>آخر دخول: LAST_LOGIN</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-star"></i>
+                        <span>المستوى: LEVEL</span>
+                    </div>
+                </div>
+            </td>
+            <td>
+                <div class="financial-info">
+                    <div class="balance-amount">$BALANCE</div>
+                    <div class="financial-stats">
+                        <span class="stat"><i class="fas fa-shopping-bag"></i> TOTAL_ORDERS طلب</span>
+                        <span class="stat"><i class="fas fa-dollar-sign"></i> $TOTAL_SPENT</span>
+                    </div>
+                </div>
+            </td>
+            <td>
+                <div class="activity-info">
+                    <div class="activity-status ACTIVITY_CLASS">
+                        <i class="fas fa-circle"></i> ACTIVITY_TEXT
+                    </div>
+                    <div class="activity-time">آخر نشاط: LAST_ACTIVITY</div>
+                </div>
+            </td>
+            <td>
+                <div class="status-badge STATUS_CLASS">STATUS_TEXT</div>
+            </td>
+            <td>
+                <div class="action-buttons">
+                    <button class="btn-action view-user" data-user-id="USER_ID">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="btn-action edit-user" data-user-id="USER_ID">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="btn-action message-user" data-user-id="USER_ID">
+                        <i class="fas fa-comment"></i>
+                    </button>
+                    <button class="btn-action manage-balance" data-user-id="USER_ID">
+                        <i class="fas fa-wallet"></i>
+                    </button>
+                </div>
+            </td>
+        </tr>
+    </template>
+
+    <!-- ملفات JavaScript -->
+    <script type="module" src="firebase-config.js"></script>
+    <script type="module" src="Lightadmin.js"></script>
+    <script type="module" src="admin-messages.js"></script>
+    <script type="module" src="admin-products.js"></script>
+    <script type="module" src="admin-users.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+</html>
